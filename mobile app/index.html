@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#1e1813">
+    <meta name="description" content="Piso Firme · Control de inventario para zapatería desde tu teléfono.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Piso Firme">
+    <title>Piso Firme · Inventario</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="iconos/favicon-32.png">
+    <link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<!-- ============================================================
+     Acceso
+     ============================================================ -->
+<section id="pantalla-login" class="pantalla-login">
+    <div class="login-hero">
+        <img class="login-logo" src="img/logo-completo.png"
+             alt="Piso Firme · Calzado" width="670" height="463">
+        <p class="login-lema">Calzado &amp; control de inventario</p>
+    </div>
+
+    <div class="login-tarjeta">
+        <div class="login-titulo">
+            <h1>Bienvenido</h1>
+            <p>Administra existencias, ventas y reposiciones desde tu teléfono.</p>
+        </div>
+
+        <form id="form-login" data-form="login" novalidate>
+            <div class="campo">
+                <label for="login-email">Correo electrónico</label>
+                <input type="email" id="login-email" name="email" inputmode="email"
+                       autocomplete="username" placeholder="admin@zapateria.com" required>
+            </div>
+
+            <div class="campo">
+                <label for="login-password">Contraseña</label>
+                <div class="campo-password">
+                    <input type="password" id="login-password" name="password"
+                           autocomplete="current-password" placeholder="••••••••" required>
+                    <button type="button" class="btn-ver" data-accion="ver-password"
+                            aria-label="Mostrar contraseña" aria-pressed="false">
+                        <svg class="icono" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                             stroke-linejoin="round" aria-hidden="true">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div id="login-error" class="alerta alerta-error" hidden></div>
+
+            <button type="submit" class="btn btn-primario btn-bloque btn-login">
+                <span class="btn-texto">Entrar al panel</span>
+            </button>
+        </form>
+
+        <div class="login-demo">
+            <span>Acceso rápido de prueba</span>
+            <div class="login-demo-botones">
+                <button type="button" class="chip chip-demo" data-demo="admin">Administrador</button>
+                <button type="button" class="chip chip-demo" data-demo="vendedor">Vendedor</button>
+            </div>
+        </div>
+
+        <p class="login-pie">Piso Firme · v1.0</p>
+    </div>
+</section>
+
+<!-- ============================================================
+     Aplicación
+     ============================================================ -->
+<div id="pantalla-app" class="pantalla-app" hidden>
+    <header class="cabecera">
+        <button type="button" id="btn-volver" class="btn-icono btn-volver"
+                data-accion="volver" aria-label="Volver" hidden>
+            <svg class="icono" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                 stroke-linejoin="round" aria-hidden="true">
+                <line x1="19" y1="12" x2="5" y2="12"/>
+                <polyline points="12 19 5 12 12 5"/>
+            </svg>
+        </button>
+
+        <img id="cabecera-logo" class="cabecera-logo" src="img/logo-marca.png"
+             alt="" width="284" height="284">
+
+        <div class="cabecera-texto">
+            <strong id="cabecera-titulo">Panel</strong>
+            <span id="cabecera-sub">Resumen del inventario</span>
+        </div>
+
+        <button type="button" class="avatar" id="btn-perfil" data-vista="mas">
+            <span id="btn-perfil-iniciales">PF</span>
+            <span class="sr-only">Abrir mi cuenta</span>
+        </button>
+    </header>
+
+    <main id="contenido" class="contenido" aria-live="polite"></main>
+
+    <nav class="tabbar" aria-label="Navegación principal">
+        <button type="button" class="tab activo" data-vista="panel">
+            <svg class="icono" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                 stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+                <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+            </svg>
+            <span>Panel</span>
+        </button>
+
+        <button type="button" class="tab" data-vista="productos">
+            <svg class="icono" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                 stroke-linejoin="round" aria-hidden="true">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+                <line x1="7" y1="7" x2="7.01" y2="7"/>
+            </svg>
+            <span>Productos</span>
+        </button>
+
+        <button type="button" class="tab" data-vista="movimientos">
+            <svg class="icono" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                 stroke-linejoin="round" aria-hidden="true">
+                <polyline points="17 1 21 5 17 9"/>
+                <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+                <polyline points="7 23 3 19 7 15"/>
+                <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+            </svg>
+            <span>Movimientos</span>
+        </button>
+
+        <button type="button" class="tab" data-vista="mas">
+            <svg class="icono" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                 stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="1"/>
+                <circle cx="19" cy="12" r="1"/>
+                <circle cx="5" cy="12" r="1"/>
+            </svg>
+            <span>Más</span>
+        </button>
+    </nav>
+</div>
+
+<!-- Aviso sin conexión -->
+<div id="sin-conexion" class="sin-conexion" hidden>
+    Sin conexión · trabajando con datos guardados
+</div>
+
+<!-- Hoja inferior (formularios y detalles) -->
+<div id="hoja-fondo" class="hoja-fondo" hidden>
+    <div class="hoja" id="hoja" role="dialog" aria-modal="true" aria-label="Detalle"></div>
+</div>
+
+<!-- Aviso flotante -->
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="js/app.js" defer></script>
+</body>
+</html>
