@@ -1,0 +1,13 @@
+# Configuración local con credenciales
+config.php
+
+# Registros y archivos temporales
+*.log
+*.tmp
+
+# Sistema operativo / editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
