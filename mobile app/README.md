@@ -8,6 +8,9 @@ usuarios que la versión web.
 > No es una app nativa: es una interfaz móvil que consume una API JSON en PHP.
 > Los cambios que hagas aquí se ven al instante en la versión web y viceversa.
 
+> 📘 **Instalación:** sigue la **[Guía de instalación detallada](GUIA_INSTALACION.md)**
+> si necesitas el paso a paso completo para dejarla funcionando en tu teléfono.
+
 ---
 
 ## ✨ Funcionalidades
@@ -57,6 +60,18 @@ datos `zapateria_db`. No necesitas crear tablas ni cargar datos otra vez.
 
 ## 🚀 Cómo abrirla
 
+> 📘 **¿Buscas el paso a paso completo, con capturas del proceso y opciones de
+> instalación en el teléfono?** Consulta la
+> **[Guía de instalación detallada](GUIA_INSTALACION.md)**.
+
+### Opción rápida (Windows)
+
+En la **raíz del proyecto** haz doble clic en **`iniciar-movil.bat`**. El
+lanzador te pregunta si quieres el servidor solo para esta computadora o también
+para el teléfono por Wi-Fi, y abre el navegador automáticamente.
+
+### Opción manual
+
 La carpeta debe servirse desde la **raíz del proyecto**, no desde `mobile app/`,
 porque la API necesita subir un nivel para leer la configuración de la web.
 
@@ -84,6 +99,10 @@ Abre en el navegador:
 ---
 
 ## 📲 Instalar en el teléfono
+
+> 📘 Para la guía completa (requisitos, Wi-Fi, firewall, HTTPS con túnel,
+> verificación y solución de problemas) abre
+> **[GUIA_INSTALACION.md](GUIA_INSTALACION.md)**.
 
 ### Android (Chrome)
 
@@ -180,24 +199,31 @@ ver las instrucciones de instalación y **cerrar sesión**.
 ## 🗂️ Estructura
 
 ```
-mobile app/
-├── index.html              # Interfaz (login + SPA)
-├── api.php                 # API JSON (sesión, productos, movimientos…)
-├── manifest.webmanifest    # Metadatos de instalación
-├── sw.js                   # Service Worker (caché de la interfaz)
-├── css/
-│   └── estilos.css         # Tema móvil de Piso Firme
-├── js/
-│   └── app.js              # Estado, vistas, formularios y API
-├── img/
-│   ├── logo-completo.png
-│   └── logo-marca.png
-└── iconos/
-    ├── icon-192.png
-    ├── icon-512.png
-    ├── maskable-512.png
-    ├── apple-touch-icon.png
-    └── favicon-32.png
+Proyecto predeterminado/
+├── iniciar-movil.bat       # Lanzador de la app móvil (Windows)
+├── web app/                # Sistema web (comparte la base de datos)
+│   ├── config.php
+│   └── …
+└── mobile app/
+    ├── index.html              # Interfaz (login + SPA)
+    ├── api.php                 # API JSON (sesión, productos, movimientos…)
+    ├── GUIA_INSTALACION.md     # Guía paso a paso para instalar en el teléfono
+    ├── README.md               # Este archivo
+    ├── manifest.webmanifest    # Metadatos de instalación
+    ├── sw.js                   # Service Worker (caché de la interfaz)
+    ├── css/
+    │   └── estilos.css         # Tema móvil de Piso Firme
+    ├── js/
+    │   └── app.js              # Estado, vistas, formularios y API
+    ├── img/
+    │   ├── logo-completo.png
+    │   └── logo-marca.png
+    └── iconos/
+        ├── icon-192.png
+        ├── icon-512.png
+        ├── maskable-512.png
+        ├── apple-touch-icon.png
+        └── favicon-32.png
 ```
 
 ---
