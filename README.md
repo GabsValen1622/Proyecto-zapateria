@@ -234,6 +234,7 @@ destruye y vuelves a la pantalla de acceso.
 ```
 .
 ├── iniciar.bat              # Lanza el servidor en Windows
+├── GUIA_GITHUB.md           # Pasos para publicar el proyecto
 ├── config.example.php       # Plantilla de configuración
 ├── config.php               # Tus credenciales (no se sube a Git)
 ├── db.php                   # Conexión PDO a PostgreSQL
